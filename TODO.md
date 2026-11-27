@@ -19,5 +19,5 @@
 - [ ] P0: Extend `scripts/site_maintenance.py --check` to catch missing local assets, empty links, sitemap/robots drift, and the existing canonical/version rules.
 - [x] P1: Add a compact mobile navigation treatment if header links crowd the brand/version area on small screens.
 - [x] P1: Add a "Start here" path that routes uncertain visitors toward CAD, prints, plans, web work, or photos.
-- [ ] P1: Add a mobile screenshot smoke check for the header and carousel.
+- [x] P1: Add a mobile screenshot smoke check for the header and carousel. See the [maintenance instructions](README.md#mobile-screenshot-smoke-check).
 - [ ] P2: Extract repeated SVG carousel companion markup out of the six HTML pages into generated shared markup or external assets.

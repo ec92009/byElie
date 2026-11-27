@@ -48,6 +48,30 @@ python3 scripts/site_maintenance.py --check
 
 To publish a new build, update `VERSION` to the next `vX.Y` value without the `v` prefix, then run the same command.
 
+### Mobile Screenshot Smoke Check
+
+Use Python 3.10 or newer and [uv](https://docs.astral.sh/uv/). Install the pinned Playwright release's Chromium browser once, then run the check from the repo root.
+
+```sh
+uv run --with playwright==1.62.0 playwright install chromium
+uv run scripts/mobile_smoke.py
+```
+
+The default run checks the home, CAD design, and web design pages at `375x812` and `390x844` in light mode. Each case saves a top-of-page viewport PNG and a separate carousel PNG in the temporary directory printed by the script. The browser loads the checkout from an ephemeral `127.0.0.1` port. It intercepts external page requests, including Google Fonts and the WST beacon, so screenshots use fallback fonts and runs stay out of production analytics.
+
+Run both themes across all six pages or target specific pages and sizes.
+
+```sh
+uv run scripts/mobile_smoke.py --all-pages --theme both --json
+uv run scripts/mobile_smoke.py --pages index.html cad-design.html --widths 375x812 390x844
+```
+
+`--output-dir` sets the destination. `--full-page` expands the top-of-page image to the entire document. `--browser` accepts a locally installed Chrome or Chromium executable. Run with `--help` for all options.
+
+The check exits `1` for layout or runtime failures and `2` for invalid arguments or setup/capture errors. It checks for page overflow, the requested viewport and theme, a visible header with no clipping or overlapping controls, and an initialized carousel with one visible active card and matching pagination. Uncaught page exceptions, console errors and assertions, and failed local asset requests also fail the check. Active card content overflow produces a warning by default. Use `--strict-card-height` to make it fail.
+
+Review the PNGs for navigation and version readability, touch spacing, card copy fit, adjacent-card visibility, pagination alignment, and theme contrast. When changing typography, use a browser with external fonts enabled to check the final rendering.
+
 GitHub Pages serves this repo from `main` at `/`. There is no `docs/` mirror; edit the root HTML/CSS files directly.
 
 The page shell is owned by `scripts/site_maintenance.py`. Page-specific main content and inline carousel scripts still live in each HTML file. The carousel spaniel behavior is duplicated inline across the six HTML pages. When changing its movement or sizing, update all six pages and verify both wide and compact viewport behavior.
