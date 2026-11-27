@@ -21,9 +21,9 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="./shared.css?v=331.0"/>
-  <link rel="stylesheet" href="./styles.css?v=331.0"/>
-  <script defer src="./assets/site-nav.js?v=331.0"></script>
+  <link rel="stylesheet" href="./shared.css?v=331.2"/>
+  <link rel="stylesheet" href="./styles.css?v=331.2"/>
+  <script defer src="./assets/site-nav.js?v=331.2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar shell" data-nav-root data-nav-open="false">
-    <div class="brand"><img class="site-logo" src="./assets/byelie-logo.png" alt="By Elie logo" /><span class="brand-text">BY ELIE — v331.0</span></div>
+    <div class="brand"><img class="site-logo" src="./assets/byelie-logo.png" alt="By Elie logo" /><span class="brand-text">BY ELIE — v331.2</span></div>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
       <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="nav-toggle-label">Menu</span>
@@ -53,6 +53,7 @@
       <p class="lead">I blend hands-on building, CAD thinking, and AI-assisted systems (including ClawdBot workflows) to ship visual assets people can buy, print, and trust.</p>
       <div class="cta">
         <a class="btn primary" href="#offers" data-wst-cta="offers_overview">See offers</a>
+        <a class="btn secondary" href="#start-here" data-wst-cta="start_here_jump">Start here</a>
         <a class="btn secondary" href="#contact" data-wst-cta="quote_primary">Request quote</a>
       </div>
     </section>
@@ -158,6 +159,79 @@
         </div>
       </div>
       <div class="carousel-dots" data-offers-dots aria-label="Offerings pagination"></div>
+    </section>
+    <section class="panel start-here" id="start-here" aria-labelledby="start-here-heading">
+      <div class="chooser-head">
+        <p class="chooser-eyebrow">Start here</p>
+        <h2 id="start-here-heading">Not sure which service fits?</h2>
+        <p class="lead">Match your goal to the right byElie path, or send a quick brief below if your project spans more than one.</p>
+      </div>
+      <ul class="chooser-grid">
+        <li>
+          <a class="card chooser-card" href="./cad-design.html" data-wst-cta="chooser_cad">
+            <div class="chooser-meta">
+              <span class="chooser-goal">Have a sketch, idea, or part to model?</span>
+            </div>
+            <h3>CAD on demand</h3>
+            <p>Turn rough references into manufacturable STL, STEP, and 3MF files with printability checks.</p>
+            <span class="chooser-action">Explore CAD on demand <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card chooser-card" href="./prints.html" data-wst-cta="chooser_prints">
+            <div class="chooser-meta">
+              <span class="chooser-goal">Want finished physical parts delivered?</span>
+            </div>
+            <h3>3D Prints</h3>
+            <p>Order a single prototype, a short-run batch, or a finished printed set quality-checked before dispatch.</p>
+            <span class="chooser-action">Explore 3D Prints <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card chooser-card" href="./plans.html" data-wst-cta="chooser_plans">
+            <div class="chooser-meta">
+              <span class="chooser-goal">Already have a 3D printer?</span>
+            </div>
+            <h3>3D Print Plans</h3>
+            <p>Download tested STL/3MF model packs with clear print notes, practical tolerances, and shop licensing.</p>
+            <span class="chooser-action">Browse 3D Plans <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card chooser-card" href="./web-design.html" data-wst-cta="chooser_web_design">
+            <div class="chooser-meta">
+              <span class="chooser-goal">Need a business website or updates?</span>
+            </div>
+            <h3>Web Design</h3>
+            <p>Ship a focused launch page, multi-page business site, or lightweight AI-assisted maintenance workflow.</p>
+            <span class="chooser-action">See Web Design <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card chooser-card" href="https://ec92009.github.io/PhotosByElie/" data-wst-cta="chooser_photos">
+            <div class="chooser-meta">
+              <span class="chooser-goal">Looking for photography collections?</span>
+            </div>
+            <div class="chooser-title-row">
+              <h3>Photos By Elie</h3>
+              <span class="chooser-badge">External site</span>
+            </div>
+            <p>Visit the standalone photo hub for France, USA, Spain, Mexico, and AI image galleries.</p>
+            <span class="chooser-action">Visit Photos By Elie <span aria-hidden="true">&#8599;</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card chooser-card chooser-card--inquiry" href="#contact" data-wst-cta="chooser_contact">
+            <div class="chooser-meta">
+              <span class="chooser-goal">Still deciding or combining tracks?</span>
+            </div>
+            <h3>Ask Elie directly</h3>
+            <p>Share your goal, timeline, and budget range and I will map the fastest path from idea to delivery.</p>
+            <span class="chooser-action">Jump to inquiry <span aria-hidden="true">&darr;</span></span>
+          </a>
+        </li>
+      </ul>
+      <p class="chooser-note">Need product photography for listings or campaigns? See <a href="./gallery.html" data-wst-cta="chooser_gallery">Photo Services</a>.</p>
     </section>
     <section class="panel metrics" id="proof">
       <h2>Proof of execution</h2>

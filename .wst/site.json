@@ -16,7 +16,7 @@
       {
         "environment": "development",
         "url": "http://localhost:8000/",
-        "version": "331.0",
+        "version": "331.2",
         "version_url": "http://localhost:8000/VERSION",
         "note": "Configured local static preview; the server need not be running."
       },
@@ -30,7 +30,7 @@
       {
         "environment": "production",
         "url": "https://ec92009.github.io/byElie/",
-        "version": "331.0",
+        "version": "331.2",
         "version_url": "https://ec92009.github.io/byElie/VERSION",
         "note": "Canonical GitHub Pages production surface; WST receipt is recorded privately after live verification."
       }
@@ -81,6 +81,7 @@
     },
     "cta_ids": [
       "offers_overview",
+      "start_here_jump",
       "quote_primary",
       "offer_plans",
       "offer_prints",
@@ -88,6 +89,13 @@
       "offer_cad",
       "offer_web_design",
       "offer_photos",
+      "chooser_cad",
+      "chooser_prints",
+      "chooser_plans",
+      "chooser_web_design",
+      "chooser_photos",
+      "chooser_contact",
+      "chooser_gallery",
       "project_start",
       "discovery_call",
       "pricing_tiers"
