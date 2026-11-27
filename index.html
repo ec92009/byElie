@@ -21,9 +21,9 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="./shared.css?v=331.2"/>
-  <link rel="stylesheet" href="./styles.css?v=331.2"/>
-  <script defer src="./assets/site-nav.js?v=331.2"></script>
+  <link rel="stylesheet" href="./shared.css?v=331.3"/>
+  <link rel="stylesheet" href="./styles.css?v=331.3"/>
+  <script defer src="./assets/site-nav.js?v=331.3"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar shell" data-nav-root data-nav-open="false">
-    <div class="brand"><img class="site-logo" src="./assets/byelie-logo.png" alt="By Elie logo" /><span class="brand-text">BY ELIE — v331.2</span></div>
+    <div class="brand"><img class="site-logo" src="./assets/byelie-logo.png" alt="By Elie logo" /><span class="brand-text">BY ELIE — v331.3</span></div>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
       <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="nav-toggle-label">Menu</span>
@@ -320,7 +320,7 @@
           : medium
             ? Math.min(Math.max(wrapWidth*.32,250),wrapWidth-56)
             : Math.min(Math.max(wrapWidth*.17,220),340);
-        const cardHeight=Math.round(
+        const preferredHeight=Math.round(
           Math.min(
             Math.max(cardWidth*(compact?0.82:0.72),240),
             viewportHeight*(compact?0.42:0.5),
@@ -328,6 +328,10 @@
           )
         );
         offersWrap.style.setProperty('--carousel-card-width',`${Math.round(cardWidth)}px`);
+        // Measure each card at its new width before applying the shared height.
+        offerItems.forEach(item=>{item.style.height='auto';});
+        const cardHeight=Math.max(preferredHeight,...offerItems.map(item=>item.offsetHeight));
+        offerItems.forEach(item=>{item.style.removeProperty('height');});
         offersWrap.style.setProperty('--carousel-card-height',`${cardHeight}px`);
         offersWrap.style.setProperty('--carousel-height',`${cardHeight}px`);
         offersWrap.style.setProperty('--carousel-perspective',`${Math.max(1200,Math.round(wrapWidth*2.6))}px`);
@@ -607,6 +611,7 @@
       });
 
       window.addEventListener('resize',render);
+      document.fonts?.ready.then(render);
       if('ResizeObserver' in window){
         const resizeObserver=new ResizeObserver(render);
         resizeObserver.observe(offersWrap);
