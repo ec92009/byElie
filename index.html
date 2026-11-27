@@ -21,25 +21,30 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="./shared.css?v=247.0"/>
-  <link rel="stylesheet" href="./styles.css?v=247.0"/>
+  <link rel="stylesheet" href="./shared.css?v=331.0"/>
+  <link rel="stylesheet" href="./styles.css?v=331.0"/>
+  <script defer src="./assets/site-nav.js?v=331.0"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="topbar shell">
-    <nav class="version-switch" aria-label="Site navigation">
-      <a class="is-active" href="./">Home</a> <span>|</span>
-      <a href="./plans.html">3D Plans</a> <span>|</span>
-      <a href="./prints.html">Physical Prints</a> <span>|</span>
-      <a href="./web-design.html">Web Design</a> <span>|</span>
-      <a href="./cad-design.html">CAD on demand</a> <span>|</span>
-      <a href="./gallery.html">Gallery</a> <span>|</span>
+  <header class="topbar shell" data-nav-root data-nav-open="false">
+    <div class="brand"><img class="site-logo" src="./assets/byelie-logo.png" alt="By Elie logo" /><span class="brand-text">BY ELIE — v331.0</span></div>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+      <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="version-switch" aria-label="Site navigation" data-site-nav>
+      <a class="is-active" aria-current="page" href="./">Home</a> <span class="nav-sep" aria-hidden="true">|</span>
+      <a href="./plans.html">3D Plans</a> <span class="nav-sep" aria-hidden="true">|</span>
+      <a href="./prints.html">Physical Prints</a> <span class="nav-sep" aria-hidden="true">|</span>
+      <a href="./web-design.html">Web Design</a> <span class="nav-sep" aria-hidden="true">|</span>
+      <a href="./cad-design.html">CAD on demand</a> <span class="nav-sep" aria-hidden="true">|</span>
+      <a href="./gallery.html">Gallery</a> <span class="nav-sep" aria-hidden="true">|</span>
       <a href="https://ec92009.github.io/PhotosByElie/">Photos By Elie</a>
     </nav>
-    <div class="brand"><img class="site-logo" src="./assets/byelie-logo.png" alt="By Elie logo" />BY ELIE — v247.0</div>
     <button class="theme-toggle" type="button" data-theme-toggle><span class="mode-light">Night</span><span class="mode-dark">Day</span></button>
   </header>
   <main id="main-content" class="shell">

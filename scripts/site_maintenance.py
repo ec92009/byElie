@@ -118,6 +118,7 @@ def render_head(page: str, version: str) -> str:
     }})();
   </script>
 {stylesheet_links}
+  <script defer src="./assets/site-nav.js?v={version}"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -127,21 +128,25 @@ def render_head(page: str, version: str) -> str:
 def render_topbar(page: str, version: str) -> str:
     nav_links = []
     for label, href, active_page in NAV_ITEMS:
-        class_attr = ' class="is-active"' if active_page == page else ""
-        nav_links.append(f'      <a{class_attr} href="{href}">{label}</a>')
+        attrs = ' class="is-active" aria-current="page"' if active_page == page else ""
+        nav_links.append(f'      <a{attrs} href="{href}">{label}</a>')
 
-    nav_html = " <span>|</span>\n".join(nav_links)
+    nav_html = ' <span class="nav-sep" aria-hidden="true">|</span>\n'.join(nav_links)
     logo_html = ""
     if PAGE_META[page].get("brand_logo"):
         logo_html = '<img class="site-logo" src="./assets/byelie-logo.png" alt="By Elie logo" />'
 
     return f"""<body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="topbar shell">
-    <nav class="version-switch" aria-label="Site navigation">
+  <header class="topbar shell" data-nav-root data-nav-open="false">
+    <div class="brand">{logo_html}<span class="brand-text">BY ELIE — v{version}</span></div>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+      <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="version-switch" aria-label="Site navigation" data-site-nav>
 {nav_html}
     </nav>
-    <div class="brand">{logo_html}BY ELIE — v{version}</div>
     <button class="theme-toggle" type="button" data-theme-toggle><span class="mode-light">Night</span><span class="mode-dark">Day</span></button>
   </header>"""
 
@@ -200,6 +205,8 @@ def collect_issues(version: str) -> list[str]:
 
     if not re.fullmatch(r"\d+\.\d+", version):
         issues.append(f"VERSION must look like X.Y, found {version!r}.")
+    if not (ROOT / "assets" / "site-nav.js").is_file():
+        issues.append("assets/site-nav.js is missing.")
 
     for rel in PAGES:
         path = ROOT / rel
@@ -216,6 +223,10 @@ def collect_issues(version: str) -> list[str]:
             issues.append(f"{rel} must include main#main-content.")
         if "data-href" in text:
             issues.append(f"{rel} contains data-href; use real anchors for link cards.")
+        if 'aria-controls="site-nav"' not in text or 'id="site-nav"' not in text:
+            issues.append(f"{rel} must wire the mobile navigation toggle to #site-nav.")
+        if text.count('aria-current="page"') != 1:
+            issues.append(f"{rel} must mark exactly one active nav link with aria-current=\"page\".")
 
         for snippet in REQUIRED_HEAD_SNIPPETS:
             if snippet not in text:
@@ -237,6 +248,10 @@ def collect_issues(version: str) -> list[str]:
         for stylesheet_version in stylesheet_versions:
             if stylesheet_version != version:
                 issues.append(f"{rel} stylesheet version {stylesheet_version} should be {version}.")
+
+        nav_script_versions = re.findall(r'<script defer src="\./assets/site-nav\.js\?v=([^"]+)"></script>', text)
+        if len(nav_script_versions) != 1 or nav_script_versions[0] != version:
+            issues.append(f"{rel} site-nav.js script version should be {version}.")
 
         visible_versions = re.findall(r"BY ELIE — v(\d+\.\d+)", text)
         if len(visible_versions) != 1:

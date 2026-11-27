@@ -13,7 +13,7 @@ Creator portfolio and service site for Elie — 3D print plans, physical prints,
 - `https://ec92009.github.io/PhotosByElie/`: standalone Photos By Elie GitHub Pages site
 - `shared.css`: shared layout and component styles
 - `styles.css`: page-specific overrides and theme
-- `assets/`: logos and images
+- `assets/`: logos, images, WST beacon, and `site-nav.js` (compact mobile navigation controller)
 - `VERSION`: visible site/cache-bust version source
 - `.wst/site.json`: public WST monitorability declaration for the homepage pilot
 - `TODO.md`: review-derived backlog and completion status
@@ -54,7 +54,7 @@ The page shell is owned by `scripts/site_maintenance.py`. Page-specific main con
 
 When a Codex review appears in the repo root, extract actionable items into `TODO.md`, then move the review into `Archive/`.
 
-Current visible byElie version: `v247.0`.
+Current visible byElie version: `v331.0`.
 
 ## Related Sites
 

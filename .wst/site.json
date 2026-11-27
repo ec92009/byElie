@@ -16,7 +16,7 @@
       {
         "environment": "development",
         "url": "http://localhost:8000/",
-        "version": "247.0",
+        "version": "331.0",
         "version_url": "http://localhost:8000/VERSION",
         "note": "Configured local static preview; the server need not be running."
       },
@@ -30,7 +30,7 @@
       {
         "environment": "production",
         "url": "https://ec92009.github.io/byElie/",
-        "version": "247.0",
+        "version": "331.0",
         "version_url": "https://ec92009.github.io/byElie/VERSION",
         "note": "Canonical GitHub Pages production surface; WST receipt is recorded privately after live verification."
       }
